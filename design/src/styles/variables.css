@@ -1,0 +1,46 @@
+/* ========================================
+   CSS VARIABLES SYSTEM START
+======================================== */
+:root {
+  /* ── Requested Root Variables ── */
+  --primary-color: #D4AF37;     /* Gold Primary */
+  --secondary-color: #d4a743;   /* Gold */
+  --accent-color: #f5e08a;      /* Gold Light */
+  --heading-color: #1a1a1a;
+  --text-color: #333333;
+  --white: #ffffff;
+  --black: #000000;
+  --bg-color: #ffffff;
+
+  /* ── Existing Gold Theme Tokens ── */
+  --gold: #d4a743;
+  --gold-light: #f5e08a;
+  --gold-dark: #b8860b;
+  --gold-copper: #c99d2e;
+  --gold-primary: #D4AF37;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+  --gold-glow-soft: rgba(212, 175, 55, 0.15);
+  --gold-shimmer: rgba(255, 215, 100, 0.6);
+
+  /* ── Header Measurements ── */
+  --header-bg: #ffffff;
+  --text-primary: #f5e08a;
+  --text-secondary: #000000;
+  --border-width: 2px;
+  --header-height: 76px;
+  --header-total: calc(var(--header-height) + 2 * var(--border-width));
+
+  /* ── Typography Fonts ── */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --header-height: 60px;
+    --header-total: calc(var(--header-height) + 2 * var(--border-width));
+  }
+}
+/* ========================================
+   CSS VARIABLES SYSTEM END
+======================================== */

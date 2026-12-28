@@ -1,0 +1,261 @@
+/* ========================================
+   ABOUT PAGE: INNER HERO BANNER
+======================================== */
+.inner-banner {
+  height: 40vh;
+  min-height: 280px;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)),
+              url("/assets/main-images/necklaces/necklace5.jpeg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+  text-align: center;
+  padding: 20px;
+}
+
+.inner-banner-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.inner-banner-title {
+  margin-top: 10px;
+}
+
+/* ========================================
+   ABOUT PAGE: COMPANY STORY SECTION
+======================================== */
+.company-story-section {
+  padding: 100px 4% 80px;
+  background: #ffffff;
+}
+
+.story-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.story-visual {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  padding-top: 80%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.story-visual img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.story-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+
+.story-heading {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  color: #1a1a1a;
+  line-height: 1.25;
+}
+
+.story-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(0,0,0,0.6);
+  font-weight: 300;
+}
+
+/* ========================================
+   ABOUT PAGE: WHY CHOOSE US SECTION
+======================================== */
+.why-choose-us-section {
+  padding: 80px 4% 100px;
+  background: #fbfbfb;
+  border-top: 1px solid rgba(0,0,0,0.03);
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.why-choose-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.why-choose-card {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.why-choose-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 15px 45px rgba(212, 175, 55, 0.08);
+}
+
+.why-choose-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  font-size: 20px;
+  margin: 0 auto 24px;
+  transition: all 0.4s ease;
+}
+
+.why-choose-card:hover .why-choose-icon {
+  background: var(--gold-primary);
+  color: #000000;
+  transform: scale(1.05);
+}
+
+.why-choose-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.why-choose-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.5);
+  font-weight: 300;
+}
+
+/* ========================================
+   ABOUT PAGE: VISION & MISSION SECTION
+======================================== */
+.vision-mission-section {
+  padding: 100px 4% 120px;
+  background: #ffffff;
+}
+
+.vm-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-top: 60px;
+}
+
+.vm-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 3px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), transparent, rgba(212, 175, 55, 0.15));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+}
+
+.vm-card-inner {
+  background: #ffffff;
+  border-radius: 21px;
+  padding: 50px 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vm-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  font-size: 20px;
+}
+
+.vm-heading {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.vm-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(0,0,0,0.55);
+  font-weight: 300;
+}
+
+/* Responsive configurations */
+@media (max-width: 992px) {
+  .story-grid, .vm-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .why-choose-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+  }
+  .company-story-section, .why-choose-us-section, .vision-mission-section {
+    padding: 60px 20px 80px;
+  }
+  .story-heading {
+    font-size: 1.8rem;
+  }
+  .vm-heading {
+    font-size: 1.5rem;
+  }
+  .vm-card-inner {
+    padding: 35px 25px;
+  }
+}

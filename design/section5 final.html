@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxe Gallery · Gold & Diamonds</title>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE – LIGHT LUXURY ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f6f3ee;
+            background-image:
+                radial-gradient(ellipse at 20% 30%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            overflow-x: hidden;
+            padding: 20px;
+            margin: auto !important;
+        }
+
+        /* ===== SECTION WRAPPER ===== */
+        .section-wrapper {
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ===== HEADER – minimal ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 0 20px;
+        }
+
+        .section-header .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50px;
+            font-size: 0.70rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b8942a;
+            backdrop-filter: blur(4px);
+            margin-bottom: 16px;
+        }
+
+        .section-header .badge i {
+            font-size: 0.6rem;
+            opacity: 0.7;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            color: #1e1b16;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(135deg, #c9a84c 0%, #b8942a 40%, #d4af37 70%, #c9a84c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header .ornament {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 14px;
+        }
+
+        .section-header .ornament .line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(184, 148, 42, 0.30), transparent);
+        }
+
+        .section-header .ornament i {
+            color: #b8942a;
+            font-size: 0.75rem;
+            opacity: 0.4;
+        }
+
+        /* ===== CAROUSEL WRAPPER ===== */
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== SWIPER ===== */
+        .swiper {
+            width: 100%;
+            padding: 30px 20px;
+            overflow: visible;
+        }
+
+        /* ===== SLIDE – image only ===== */
+        .swiper-slide {
+            width: 440px;
+            height: 480px;
+            /* fixed height for consistency */
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.4s ease;
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.04),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+                0 0 40px rgba(212, 175, 55, 0.02);
+            background: #f0ece6;
+            /* fallback */
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .swiper-slide:hover img {
+            transform: scale(1.04);
+        }
+
+        /* subtle gold border glow on hover */
+        .swiper-slide:hover {
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.06),
+                0 0 0 1px rgba(212, 175, 55, 0.20) inset,
+                0 0 60px rgba(212, 175, 55, 0.03);
+            transform: translateY(-4px);
+        }
+
+        /* ===== NAVIGATION ARROWS – symmetrical ===== */
+        .swiper-button-prev-custom,
+        .swiper-button-next-custom {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 252, 248, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 148, 42, 0.10);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            color: #b8942a;
+            font-size: 0.95rem;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+        }
+
+        .swiper-button-prev-custom {
+            left: 12px;
+        }
+
+        .swiper-button-next-custom {
+            right: 12px;
+        }
+
+        .swiper-button-prev-custom:hover,
+        .swiper-button-next-custom:hover {
+            background: rgba(255, 252, 248, 0.95);
+            border-color: rgba(212, 175, 55, 0.20);
+            color: #a07e2a;
+            transform: translateY(-50%) scale(1.06);
+            box-shadow: 0 8px 32px rgba(184, 148, 42, 0.06);
+        }
+
+        .swiper-button-prev-custom:active,
+        .swiper-button-next-custom:active {
+            transform: translateY(-50%) scale(0.94);
+        }
+
+        /* ===== AUTOPLAY PROGRESS – subtle ===== */
+        .autoplay-progress {
+            position: absolute;
+            bottom: 8px;
+            right: 30px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 252, 248, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 5px 14px 5px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(184, 148, 42, 0.06);
+            color: #9a8e7e;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+
+        .autoplay-progress .progress-ring {
+            width: 26px;
+            height: 26px;
+            position: relative;
+        }
+
+        .autoplay-progress .progress-ring svg {
+            transform: rotate(-90deg);
+            width: 26px;
+            height: 26px;
+        }
+
+        .autoplay-progress .progress-ring .bg-circle {
+            fill: none;
+            stroke: rgba(184, 148, 42, 0.08);
+            stroke-width: 2;
+        }
+
+        .autoplay-progress .progress-ring .fg-circle {
+            fill: none;
+            stroke: #d4af37;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 69.1;
+            stroke-dashoffset: 69.1;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        .autoplay-progress .pause-icon {
+            font-size: 0.55rem;
+            opacity: 0.3;
+            color: #b8942a;
+        }
+
+        /* ===== SWIPER SHADOW OVERRIDES ===== */
+        .swiper-slide-shadow-left,
+        .swiper-slide-shadow-right {
+            border-radius: 24px;
+            opacity: 0.08 !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .section-wrapper {
+                padding: 50px 30px 70px;
+            }
+
+            .swiper-button-prev-custom {
+                left: 6px;
+            }
+
+            .swiper-button-next-custom {
+                right: 6px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .swiper-slide {
+                width: 300px;
+                height: 390px;
+            }
+
+            .swiper-button-prev-custom {
+                left: 2px;
+            }
+
+            .swiper-button-next-custom {
+                right: 2px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-wrapper {
+                padding: 40px 16px 70px;
+            }
+
+            .swiper-slide {
+                width: 280px;
+                height: 360px;
+            }
+
+            .swiper-button-prev-custom,
+            .swiper-button-next-custom {
+                width: 40px;
+                height: 40px;
+                font-size: 0.8rem;
+                top: auto;
+                bottom: -6px;
+                transform: none;
+                background: rgba(255, 252, 248, 0.8);
+                border-color: rgba(184, 148, 42, 0.08);
+            }
+
+            .swiper-button-prev-custom {
+                left: 28%;
+                right: auto;
+            }
+
+            .swiper-button-next-custom {
+                right: 28%;
+                left: auto;
+            }
+
+            .swiper-button-prev-custom:hover,
+            .swiper-button-next-custom:hover {
+                transform: scale(1.05);
+            }
+
+            .autoplay-progress {
+                bottom: 2px;
+                right: 14px;
+                padding: 3px 10px 3px 14px;
+                font-size: 0.55rem;
+            }
+
+            .autoplay-progress .progress-ring {
+                width: 20px;
+                height: 20px;
+            }
+
+            .autoplay-progress .progress-ring svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-header .ornament .line {
+                width: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-wrapper {
+                padding: 30px 10px 60px;
+            }
+
+            .swiper-slide {
+                width: 240px;
+                height: 310px;
+            }
+
+            .swiper-button-prev-custom {
+                left: 18%;
+            }
+
+            .swiper-button-next-custom {
+                right: 18%;
+            }
+
+            .section-header .badge {
+                font-size: 0.6rem;
+                padding: 4px 14px;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        body::-webkit-scrollbar {
+            width: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="section-wrapper">
+
+        <!-- ===== HEADER ===== -->
+        <div class="section-header">
+            <div class="badge">
+                <i class="fas fa-gem"></i> collection
+                <i class="fas fa-gem" style="margin-left:4px;"></i>
+            </div>
+            <h2>Timeless <span>Elegance</span></h2>
+            <div class="ornament">
+                <span class="line"></span>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star" style="opacity:0.2; font-size:0.5rem;"></i>
+                <i class="fas fa-star"></i>
+                <span class="line"></span>
+            </div>
+        </div>
+
+        <!-- ===== CAROUSEL ===== -->
+        <div class="carousel-wrapper">
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+
+                    <!-- ===== SLIDE 1 ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1602751584553-97c27a4d1b66?w=600&h=800&fit=crop&crop=center"
+                            alt="Gold diamond ring" />
+                    </div>
+
+                    <!-- ===== SLIDE 2 ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab639?w=600&h=800&fit=crop&crop=center"
+                            alt="Gold necklace" />
+                    </div>
+
+                    <!-- ===== SLIDE 3 (CENTER) ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=600&h=800&fit=crop&crop=center"
+                            alt="Diamond bracelet" />
+                    </div>
+
+                    <!-- ===== SLIDE 4 ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=800&fit=crop&crop=center"
+                            alt="Gold earrings" />
+                    </div>
+
+                    <!-- ===== SLIDE 5 ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&h=800&fit=crop&crop=center"
+                            alt="Gold ring with diamond" />
+                    </div>
+
+                    <!-- ===== SLIDE 6 ===== -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1587033411391-5d9e51cce126?w=600&h=800&fit=crop&crop=center"
+                            alt="Gold cufflinks" />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== NAVIGATION ===== -->
+            <div class="swiper-button-prev-custom"><i class="fas fa-chevron-left"></i></div>
+            <div class="swiper-button-next-custom"><i class="fas fa-chevron-right"></i></div>
+
+            <!-- ===== AUTOPLAY PROGRESS ===== -->
+            <div class="autoplay-progress" id="autoplayProgress">
+                <span class="pause-icon"><i class="fas fa-pause"></i></span>
+                <span id="progressLabel">0s</span>
+                <div class="progress-ring">
+                    <svg viewBox="0 0 26 26">
+                        <circle class="bg-circle" cx="13" cy="13" r="11" />
+                        <circle class="fg-circle" id="progressCircle" cx="13" cy="13" r="11" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div
+            style="text-align:center; margin-top:44px; color:#b8b0a4; font-size:0.70rem; letter-spacing:1.5px; font-weight:300; text-transform:uppercase; opacity:0.4;">
+            <span style="display:inline-flex; align-items:center; gap:14px;">
+                <span style="width:30px; height:1px; background:rgba(184,148,42,0.10);"></span>
+                <span><i class="fas fa-gem" style="margin-right:6px; font-size:0.5rem;"></i> fine jewelry <i
+                        class="fas fa-gem" style="margin-left:6px; font-size:0.5rem;"></i></span>
+                <span style="width:30px; height:1px; background:rgba(184,148,42,0.10);"></span>
+            </span>
+        </div>
+
+    </div>
+
+    <!-- ===== SWIPER JS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js">
+    </script>
+
+    <!-- ===== INIT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const progressCircle = document.getElementById('progressCircle');
+            const progressLabel = document.getElementById('progressLabel');
+            const autoplayDelay = 3000;
+
+            const swiper = new Swiper('.mySwiper', {
+                effect: 'coverflow',
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                initialSlide: 2, // third slide is centered on load
+                loop: true,
+                speed: 750,
+                coverflowEffect: {
+                    rotate: 0,
+                    stretch: -50,
+                    depth: 260,
+                    modifier: 1,
+                    slideShadows: true,
+                },
+                autoplay: {
+                    delay: autoplayDelay,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next-custom',
+                    prevEl: '.swiper-button-prev-custom',
+                },
+                breakpoints: {
+                    0: {
+                        slidesPerView: 1,
+                        centeredSlides: true,
+                        coverflowEffect: {
+                            stretch: 0,
+                            depth: 200,
+                        }
+                    },
+                    640: {
+                        slidesPerView: 'auto',
+                        centeredSlides: true,
+                        coverflowEffect: {
+                            stretch: -40,
+                            depth: 240,
+                        }
+                    },
+                    1024: {
+                        slidesPerView: 'auto',
+                        centeredSlides: true,
+                        coverflowEffect: {
+                            stretch: -50,
+                            depth: 260,
+                        }
+                    }
+                },
+                on: {
+                    autoplayTimeLeft(s, time, progress) {
+                        const normalized = 1 - progress;
+                        const circumference = 69.1;
+                        const offset = circumference * normalized;
+                        if (progressCircle) {
+                            progressCircle.style.strokeDashoffset = offset;
+                        }
+                        if (progressLabel) {
+                            const remaining = Math.ceil(time / 1000);
+                            progressLabel.textContent = remaining + 's';
+                        }
+                    },
+                },
+            });
+
+            // Toggle autoplay on progress indicator click
+            const progressWrap = document.getElementById('autoplayProgress');
+            if (progressWrap) {
+                progressWrap.style.cursor = 'pointer';
+                progressWrap.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (swiper.autoplay.running) {
+                        swiper.autoplay.stop();
+                        progressWrap.querySelector('.pause-icon i').className = 'fas fa-play';
+                        progressWrap.style.opacity = '0.5';
+                    } else {
+                        swiper.autoplay.start();
+                        progressWrap.querySelector('.pause-icon i').className = 'fas fa-pause';
+                        progressWrap.style.opacity = '1';
+                    }
+                });
+            }
+
+            window.__swiper = swiper;
+
+        });
+    </script>
+
+</body>
+
+</html>
